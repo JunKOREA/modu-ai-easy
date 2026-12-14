@@ -163,7 +163,7 @@ details p{margin:0;padding:0 20px 18px;color:var(--mute)}
 .lang::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .lang option{color:#111a2e;background:#fff}
 .q .ko{font-size:.82em;color:var(--mute)}
-/* Japanese has no spaces between words: let lines break anywhere */
-html:lang(ja) body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
-html:lang(ja) h1{max-width:20ch}
+/* Japanese and Chinese have no spaces between words: let lines break anywhere */
+html:lang(ja) body,html:lang(zh) body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+html:lang(ja) h1,html:lang(zh) h1{max-width:20ch}
 html:not(:lang(ko)) h1{max-width:22ch}
