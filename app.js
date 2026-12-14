@@ -40,7 +40,11 @@ const SVC = [
   { id:'kakao', how:'카카오톡으로', name:'톡톡박사', by:'카카오 컨소시엄', c:'#ffd43b',
     who:'늘 쓰던 카카오톡 대화창에서 물어봐요',
     one:'따로 앱을 깔 필요 없이 카카오톡에서 AI와 대화해요. 정보 검색부터 공공서비스 신청, 예약까지 대화 안에서 이어 갈 수 있도록 준비 중이에요.',
-    steps:[['카카오톡을 열어요','지금 쓰고 계신 카카오톡이면 충분해요.'],['‘톡톡박사’를 찾아요','카카오톡 검색창에 톡톡박사를 입력하고 대화를 시작하세요.'],['말하듯이 물어보세요','신청이나 예약도 대화창에서 차례로 안내받아요.']],
+    steps:[['카카오톡을 열어요','지금 쓰고 계신 카카오톡이면 충분해요.'],
+      ['‘톡톡박사’ 채널을 찾아 추가해요','친구 찾기(연락처·ID 추가)가 아니라 **채널 검색**으로 찾아요.',
+        ['카카오톡 아래쪽 맨 왼쪽 **[친구]** 탭을 눌러요.','오른쪽 위의 **돋보기(검색)** 모양을 눌러요.',
+         '검색창에 **톡톡박사**를 입력해요.','검색 결과의 **[채널]** 항목에서 톡톡박사를 고르고 **[채널 추가]**를 누르면 바로 대화창이 열려요.'],
+        '12월 15일 정식 출시 전에는 검색 결과에 아직 나오지 않을 수 있어요.'],['말하듯이 물어보세요','신청이나 예약도 대화창에서 차례로 안내받아요.']],
     links:{ ios:['카카오톡 받기','App Store','https://itunes.apple.com/kr/app/id362057947'],
             android:['카카오톡 받기','Google Play','https://play.google.com/store/apps/details?id=com.kakao.talk'],
             pc:['웹에서 바로 쓰기','PC·Mac 웹 버전','https://ai4all.kakao.com/'] },
@@ -120,6 +124,12 @@ const renderEmpty = () => {
       <span>${esc(s.good)}<br><small>${esc(s.name)} · ${esc(s.how)}</small></span><span class="ar" aria-hidden="true">→</span></a>`).join('')}</div></div>`;
 };
 
+// **굵게** 표시만 허용하고 나머지는 모두 이스케이프
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const renderStep = ([title, desc, subs, note]) => `<li><div><b>${esc(title)}</b><span>${fmt(desc)}</span>
+  ${subs ? `<ol class="sub">${subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}
+  ${note && !launched ? `<small class="snote">${esc(note)}</small>` : ''}</div></li>`;
+
 const renderGuide = s => {
   const order = [DEVICE, ...['ios','android','pc'].filter(d => d !== DEVICE)];
   const seen = new Set();
@@ -135,7 +145,7 @@ const renderGuide = s => {
       <a class="btn" href="${SITE}${OFFICIAL[s.id]}" rel="noopener" target="_blank"><span>공식 소개 보기<br><small>ai4all.go.kr</small></span><span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="ggrid">
-      <ol class="steps">${s.steps.map(t => `<li><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></li>`).join('')}</ol>
+      <ol class="steps">${s.steps.map(renderStep).join('')}</ol>
       <div class="start">
         <h3>바로 시작하기</h3>
         <p class="dev">지금 <b>${DEV_NAME[DEVICE]}</b>로 보고 계신 것 같아 맞는 버튼을 맨 위에 두었어요.</p>

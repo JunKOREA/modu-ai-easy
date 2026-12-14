@@ -73,6 +73,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:var(--c);color:#111;font-weight:850;font-size:1.1em}
 .steps b{display:block;font-size:1.1em}
 .steps span{color:var(--mute)}
+.steps span b,.sub b{display:inline;font-size:1em;color:var(--ink)}
+.sub{margin:12px 0 0;padding:14px 16px 14px 2.4em;border-radius:16px;background:light-dark(#fff8d6,#3a3214);border:2px solid #ffd43b;display:grid;gap:6px}
+.sub li{display:list-item;padding:0;border:0;background:none;grid-template-columns:none;counter-increment:none}
+.sub li::before{content:none}
+.sub li::marker{font-weight:850;color:light-dark(#7a5a00,#ffd43b)}
+.snote{display:block;margin-top:8px;font-size:.82em;color:light-dark(#7a5a00,#ffd43b)}
 .start{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
 .start h3{margin-bottom:6px}
 .start .dev{color:var(--mute);margin:0 0 16px;font-size:.92em}
