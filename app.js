@@ -47,15 +47,15 @@ const SVC = [
     chips:[['대화','검색 답변, 음성 대화'],['공공','혜택알리미·KTX·국민연금'],['특화','건강, 시니어 퀴즈, 세무']],
     start:'카카오톡에서 찾기 (설치 필요 없음)', call:'채팅으로 묻기, 음성 대화', good:'지원금·연금을 알아보고 신청까지 하고 싶을 때' },
   { id:'phone', how:'전화·문자로', name:'A.ll', by:'SKT 컨소시엄', c:'#ff6b4a',
-    who:'앱이 어려워도 전화 한 통이면 돼요',
-    one:'AI에게 전용 전화번호가 있어요. 전화하거나 문자를 보내 필요한 일을 맡기면, 예약처럼 일상의 일을 대신 처리하는 것을 목표로 해요.',
-    steps:[['전용 번호로 전화나 문자를 해요','번호는 공식 누리집 A.ll 안내에서 확인하세요.'],['필요한 일을 말해요','“단골 식당에 전화해서 예약해 줘”처럼 편하게요.'],['AI가 처리하고 결과를 알려 줘요','처리한 내용을 다시 안내받아요.']],
+    who:'앱이 어려워도 1532-1000 전화 한 통이면 돼요',
+    one:'AI에게 전용 전화번호(1532-1000)가 있어요. 전화하거나 문자를 보내 필요한 일을 맡기면, 예약처럼 일상의 일을 대신 처리하는 것을 목표로 해요.',
+    tel:'1532-1000',
+    steps:[['1532-1000으로 전화나 문자를 해요','앱을 몰라도 익숙한 전화로 편하게 물어보면 돼요.'],['필요한 일을 말해요','“단골 식당에 전화해서 예약해 줘”처럼 편하게요.'],['AI가 처리하고 결과를 알려 줘요','처리한 내용을 다시 안내받아요.']],
     links:{ ios:['A. 앱 받기','App Store','https://my-adot.onelink.me/MAbS/9zfiiam1'],
             android:['A. 앱 받기','Google Play','https://my-adot.onelink.me/MAbS/9zfiiam1'],
             pc:['웹에서 바로 쓰기','PC·Mac 웹 버전','https://all.adot.ai/'] },
     chips:[['이용','앱·웹·전화·문자'],['공공','혜택알리미·KTX·전자증명'],['특화','전화 대신 걸기·취업지원']],
-    wait:true,
-    start:'전용 번호로 전화·문자 (앱 몰라도 괜찮음)', call:'전화, 문자, 앱, 웹', good:'식당·병원 예약 전화를 대신 맡기고 싶을 때' },
+    start:'1532-1000으로 전화·문자 (앱 몰라도 괜찮음)', call:'전화, 문자, 앱, 웹', good:'식당·병원 예약 전화를 대신 맡기고 싶을 때' },
   { id:'search', how:'인터넷 검색하다가', name:'이음큐브', by:'KT 컨소시엄', c:'#4dabf7',
     who:'검색하던 그 자리에서 AI를 불러요',
     one:'대화형 AI ‘이음’을 검색·쇼핑처럼 익숙한 서비스 안에서 불러 써요. 다른 곳으로 옮겨 다니지 않아도 돼요.',
@@ -124,7 +124,9 @@ const renderGuide = s => {
   const order = [DEVICE, ...['ios','android','pc'].filter(d => d !== DEVICE)];
   const seen = new Set();
   const others = order.slice(1).map(d => s.links[d]).filter(l => !seen.has(l[2]) && l[2] !== s.links[DEVICE][2] && seen.add(l[2]));
-  const wait = s.wait ? `<p class="wait">${launched ? 'A.ll 전용 전화번호는' : '전용 전화번호는 12월 15일 정식 출시와 함께'} <a href="${SITE}skt">공식 누리집 A.ll 안내</a>에서 확인할 수 있어요.</p>` : '';
+  const call = s.tel ? `<a class="call" href="tel:${s.tel.replace(/\D/g, '')}">
+    <small>${esc(s.name)} 전화 AI · 눌러서 전화 걸기</small><b>${esc(s.tel)}</b>
+    <span>전화도 문자도 이 번호로 하면 돼요.</span></a>` : '';
   $('#guide').innerHTML = `<div class="wrap" style="--c:${s.c}">
     <div class="gh"><div>
       <span class="tag" style="background:${s.c}">${esc(s.by)}</span>
@@ -137,8 +139,8 @@ const renderGuide = s => {
       <div class="start">
         <h3>바로 시작하기</h3>
         <p class="dev">지금 <b>${DEV_NAME[DEVICE]}</b>로 보고 계신 것 같아 맞는 버튼을 맨 위에 두었어요.</p>
-        <div class="btns">${linkBtn(s.links[DEVICE], true)}${others.map(l => linkBtn(l, false)).join('')}</div>
-        ${wait}
+        ${call}
+        <div class="btns">${linkBtn(s.links[DEVICE], !s.tel)}${others.map(l => linkBtn(l, false)).join('')}</div>
         <ul class="chips">${s.chips.map(c => `<li><b>${esc(c[0])}</b>${esc(c[1])}</li>`).join('')}</ul>
       </div>
     </div></div>`;
