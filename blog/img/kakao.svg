@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400">
+<rect width="320" height="200" fill="#ffd43b"/><circle cx="270" cy="30" r="70" fill="#ffe27a"/>
+<ellipse cx="150" cy="188" rx="70" ry="9" fill="#d9ab00"/>
+<rect x="100" y="22" width="104" height="170" rx="18" fill="#1d2433"/><rect x="107" y="32" width="90" height="150" rx="11" fill="#fff"/>
+<rect x="107" y="32" width="90" height="22" rx="11" fill="#eef1f7"/><circle cx="121" cy="43" r="5" fill="#ffd43b"/><rect x="131" y="40" width="34" height="6" rx="3" fill="#c3cad9"/>
+<rect x="114" y="64" width="56" height="20" rx="9" fill="#eef1f7"/><rect x="134" y="92" width="56" height="28" rx="9" fill="#ffd43b"/>
+<rect x="114" y="128" width="64" height="20" rx="9" fill="#eef1f7"/><rect x="146" y="156" width="44" height="16" rx="8" fill="#ffd43b"/>
+<path d="M214 60h70a16 16 0 0 1 16 16v30a16 16 0 0 1-16 16h-46l-18 14 4-14h-10a16 16 0 0 1-16-16V76a16 16 0 0 1 16-16z" fill="#1d2433"/>
+<text x="249" y="99" fill="#ffd43b" font-size="24" font-weight="900" text-anchor="middle" font-family="sans-serif">AI</text>
+</svg>
