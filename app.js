@@ -36,171 +36,194 @@ const ART = {
     <rect x="218" y="110" width="44" height="62" rx="12" fill="#ffd43b"/><path d="M230 148l10-14 10 14z" fill="#1d2433"/></svg>`
 };
 
-const SVC = [
-  { id:'kakao', how:'카카오톡으로', name:'톡톡박사', by:'카카오 컨소시엄', c:'#ffd43b',
-    who:'늘 쓰던 카카오톡 대화창에서 물어봐요',
-    one:'따로 앱을 깔 필요 없이 카카오톡에서 AI와 대화해요. 정보 검색부터 공공서비스 신청, 예약까지 대화 안에서 이어 갈 수 있도록 준비 중이에요.',
-    steps:[['카카오톡을 열어요','지금 쓰고 계신 카카오톡이면 충분해요.'],
-      ['‘톡톡박사’ 채널을 찾아 추가해요','친구 찾기(연락처·ID 추가)가 아니라 **채널 검색**으로 찾아요.',
-        ['카카오톡 아래쪽 맨 왼쪽 **[친구]** 탭을 눌러요.','오른쪽 위의 **돋보기(검색)** 모양을 눌러요.',
-         '검색창에 **톡톡박사**를 입력해요.','검색 결과의 **[채널]** 항목에서 톡톡박사를 고르고 **[채널 추가]**를 누르면 바로 대화창이 열려요.'],
-        '12월 15일 정식 출시 전에는 검색 결과에 아직 나오지 않을 수 있어요.'],['말하듯이 물어보세요','신청이나 예약도 대화창에서 차례로 안내받아요.']],
-    links:{ ios:['카카오톡 받기','App Store','https://itunes.apple.com/kr/app/id362057947'],
-            android:['카카오톡 받기','Google Play','https://play.google.com/store/apps/details?id=com.kakao.talk'],
-            pc:['웹에서 바로 쓰기','PC·Mac 웹 버전','https://ai4all.kakao.com/'] },
-    chips:[['대화','검색 답변, 음성 대화'],['공공','혜택알리미·KTX·국민연금'],['특화','건강, 시니어 퀴즈, 세무']],
-    start:'카카오톡에서 찾기 (설치 필요 없음)', call:'채팅으로 묻기, 음성 대화', good:'지원금·연금을 알아보고 신청까지 하고 싶을 때' },
-  { id:'phone', how:'전화·문자로', name:'A.ll', by:'SKT 컨소시엄', c:'#ff6b4a',
-    who:'앱이 어려워도 1532-1000 전화 한 통이면 돼요',
-    one:'AI에게 전용 전화번호(1532-1000)가 있어요. 전화하거나 문자를 보내 필요한 일을 맡기면, 예약처럼 일상의 일을 대신 처리하는 것을 목표로 해요.',
-    tel:'1532-1000',
-    steps:[['1532-1000으로 전화나 문자를 해요','앱을 몰라도 익숙한 전화로 편하게 물어보면 돼요.'],['필요한 일을 말해요','“단골 식당에 전화해서 예약해 줘”처럼 편하게요.'],['AI가 처리하고 결과를 알려 줘요','처리한 내용을 다시 안내받아요.']],
-    links:{ ios:['A. 앱 받기','App Store','https://my-adot.onelink.me/MAbS/9zfiiam1'],
-            android:['A. 앱 받기','Google Play','https://my-adot.onelink.me/MAbS/9zfiiam1'],
-            pc:['웹에서 바로 쓰기','PC·Mac 웹 버전','https://all.adot.ai/'] },
-    chips:[['이용','앱·웹·전화·문자'],['공공','혜택알리미·KTX·전자증명'],['특화','전화 대신 걸기·취업지원']],
-    start:'1532-1000으로 전화·문자 (앱 몰라도 괜찮음)', call:'전화, 문자, 앱, 웹', good:'식당·병원 예약 전화를 대신 맡기고 싶을 때' },
-  { id:'search', how:'인터넷 검색하다가', name:'이음큐브', by:'KT 컨소시엄', c:'#4dabf7',
-    who:'검색하던 그 자리에서 AI를 불러요',
-    one:'대화형 AI ‘이음’을 검색·쇼핑처럼 익숙한 서비스 안에서 불러 써요. 앱을 깔 필요 없이, 인터넷 창에서 카카오계정으로 로그인만 하면 바로 물어볼 수 있어요.',
-    steps:[
-      ['‘이음큐브 바로 쓰기’ 버튼을 눌러요','이 화면의 **바로 시작하기**에 있는 파란 버튼이에요. 누르면 포털 다음(Daum)의 이음큐브 화면이 새 창으로 열려요.'],
-      ['카카오계정으로 로그인해요','카카오톡을 쓰신다면 이미 카카오계정이 있어요.',
-        ['“로그인 후 이음큐브를 사용할 수 있어요” 화면에서 파란 **[로그인]** 버튼을 눌러요.',
-         '카카오톡에 쓰는 **카카오계정(이메일 또는 전화번호)**과 **비밀번호**를 넣어요. 휴대폰이 옆에 있다면 **QR코드 로그인**도 돼요.',
-         '로그인이 끝나면 이음큐브 화면으로 저절로 돌아와요.'],
-        null, '카카오계정이 없다면 로그인 화면의 **[회원가입]**으로 먼저 만들어요.'],
-      ['궁금한 것을 문장으로 물어봐요','검색어 대신 친구에게 묻듯 적고 보내요. 예) “지금 서울역까지 가장 빨리 가는 방법 알려 줘”'],
-      ['정리된 답을 확인해요','실시간 정보로 정리된 답이 나와요. 부족하면 “더 자세히 알려 줘”처럼 이어서 물어보면 돼요.']],
-    links:{ ios:['이음큐브 바로 쓰기','다음(Daum) 모바일 웹','https://ai.daum.net/moai?w=ai'],
-            android:['이음큐브 바로 쓰기','다음(Daum) 모바일 웹','https://ai.daum.net/moai?w=ai'],
-            pc:['이음큐브 바로 쓰기','다음(Daum) 웹 · PC·Mac','https://ai.daum.net/moai?w=ai'] },
-    chips:[['생활','실시간 검색·TV'],['공공','나라장터·국민비서 기반 상담'],['특화','부동산, 교육, 교통']],
-    start:'다음(Daum) 웹에서 카카오계정 로그인 (설치 필요 없음)', call:'인터넷 창에 문장으로 묻기', good:'교통·부동산처럼 실시간 정보가 필요할 때' }
-];
-const OFFICIAL = { kakao:'kakao', phone:'skt', search:'kt' };
+// 파일이 바뀌면 이 값을 올려 브라우저가 새 파일을 받게 합니다 (index.html의 ?v=도 함께).
+const VER = '20261214e';
+const LANGS = [['ko', '한국어'], ['en', 'English'], ['fr', 'Français'], ['ja', '日本語'], ['de', 'Deutsch']];
 
-const QS = [
-  ['복지·혜택','청년 월세 지원 받을 수 있는지 알려 줘','kakao'],
-  ['복지·혜택','우리 부모님이 받을 수 있는 노인 복지 혜택 알려 줘','kakao'],
-  ['복지·혜택','국민연금 예상 수령액은 어떻게 확인해?','kakao'],
-  ['교통·나들이','지금 서울역까지 가장 빨리 가는 방법 알려 줘','search'],
-  ['교통·나들이','이번 주 토요일 오전에 부산 가는 KTX 시간 알려 줘','phone'],
-  ['교통·나들이','주말에 아이랑 가기 좋은 가까운 곳 추천해 줘','search'],
-  ['예약·대신하기','단골 식당에 전화해서 토요일 저녁 6시 4명 예약해 줘','phone'],
-  ['예약·대신하기','내일 오전에 치과 예약 전화 좀 대신 걸어 줘','phone'],
-  ['건강·생활','무릎이 아플 때 집에서 할 수 있는 운동 알려 줘','kakao'],
-  ['건강·생활','이사할 때 해야 할 일을 순서대로 알려 줘','search'],
-  ['일·배움','내 나이에 지원할 수 있는 취업 프로그램 찾아 줘','phone'],
-  ['일·배움','연말정산 때 꼭 챙겨야 할 것 알려 줘','kakao']
-];
-const CATS = [...new Set(QS.map(q => q[0]))];
+// 언어와 상관없는 정보: 서비스 이름, 색, 주소, 전화번호
+const META = {
+  kakao: { name: '톡톡박사', c: '#ffd43b', official: 'kakao',
+    urls: { ios: 'https://itunes.apple.com/kr/app/id362057947', android: 'https://play.google.com/store/apps/details?id=com.kakao.talk', pc: 'https://ai4all.kakao.com/' } },
+  phone: { name: 'A.ll', c: '#ff6b4a', official: 'skt', tel: '1532-1000',
+    urls: { ios: 'https://my-adot.onelink.me/MAbS/9zfiiam1', android: 'https://my-adot.onelink.me/MAbS/9zfiiam1', pc: 'https://all.adot.ai/' } },
+  search: { name: '이음큐브', c: '#4dabf7', official: 'kt',
+    urls: { ios: 'https://ai.daum.net/moai?w=ai', android: 'https://ai.daum.net/moai?w=ai', pc: 'https://ai.daum.net/moai?w=ai' } }
+};
+const DEVICES = ['ios', 'android', 'pc'];
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId = id => SVC.find(s => s.id === id);
-const store = { get:k => { try { return localStorage.getItem(k); } catch { return null; } },
-                set:(k,v) => { try { localStorage.setItem(k, v); } catch {} } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// **굵게** 표시만 허용하고 나머지는 모두 이스케이프
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const tpl = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+const isLang = c => LANGS.some(l => l[0] === c);
+const pickLang = () => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (isLang(q)) return q;
+  const saved = store.get('easy-ai-lang');
+  if (isLang(saved)) return saved;
+  for (const n of navigator.languages || [navigator.language || '']) {
+    const c = String(n).slice(0, 2).toLowerCase();
+    if (isLang(c)) return c;
+  }
+  return 'ko';
+};
 
 const ua = navigator.userAgent;
 const DEVICE = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
   : /Android/.test(ua) ? 'android' : 'pc';
-const DEV_NAME = { ios:'아이폰·아이패드', android:'안드로이드 휴대폰', pc:'컴퓨터' };
 
-const today = new Date(); today.setHours(0,0,0,0);
+const today = new Date(); today.setHours(0, 0, 0, 0);
 const daysLeft = Math.round((LAUNCH - today) / 864e5);
 const launched = daysLeft <= 0;
-$('#status').textContent = launched ? '모두의 AI · 지금 무료로 쓸 수 있어요'
-  : `D-${daysLeft} · 12월 15일 정식 출시 예정`;
-
-$('#choices').innerHTML = SVC.map(s => `
-  <a class="choice" role="listitem" href="#${s.id}" data-id="${s.id}" aria-label="${esc(s.how)} 시작하기: ${esc(s.name)}">
-    ${ART[s.id]}
-    <span class="how">${esc(s.how)}</span>
-    <span class="who">${esc(s.who)}</span>
-    <span class="go" style="background:${s.c};color:#111">${esc(s.name)} 시작하기 →</span>
-  </a>`).join('');
-
-const linkBtn = (l, main) => `<a class="btn${main ? ' main' : ''}" href="${esc(l[2])}" rel="noopener" target="_blank">
-  <span>${esc(l[0])}<br><small>${esc(l[1])}</small></span><span class="ar" aria-hidden="true">→</span></a>`;
-
-const renderEmpty = () => {
-  $('#guide').innerHTML = `<div class="wrap">
-    <h2>어떤 걸 고를지 모르겠다면</h2>
-    <p class="sub">아래 셋 중 나와 가장 비슷한 것을 누르세요.</p>
-    <div class="btns">${SVC.map(s => `<a class="btn" href="#${s.id}" style="border-left:10px solid ${s.c}">
-      <span>${esc(s.good)}<br><small>${esc(s.name)} · ${esc(s.how)}</small></span><span class="ar" aria-hidden="true">→</span></a>`).join('')}</div></div>`;
-};
-
-// **굵게** 표시만 허용하고 나머지는 모두 이스케이프
-const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-// [제목, 설명, 세부 단계, 출시 전 안내, 항상 보이는 도움말]
-const renderStep = ([title, desc, subs, preNote, tip]) => `<li><div><b>${esc(title)}</b><span>${fmt(desc)}</span>
-  ${subs ? `<ol class="sub">${subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}
-  ${preNote && !launched ? `<small class="snote">${esc(preNote)}</small>` : ''}
-  ${tip ? `<small class="snote">${fmt(tip)}</small>` : ''}</div></li>`;
-
-const renderGuide = s => {
-  const order = [DEVICE, ...['ios','android','pc'].filter(d => d !== DEVICE)];
-  const seen = new Set();
-  const others = order.slice(1).map(d => s.links[d]).filter(l => !seen.has(l[2]) && l[2] !== s.links[DEVICE][2] && seen.add(l[2]));
-  const call = s.tel ? `<a class="call" href="tel:${s.tel.replace(/\D/g, '')}">
-    <small>${esc(s.name)} 전화 AI · 눌러서 전화 걸기</small><b>${esc(s.tel)}</b>
-    <span>전화도 문자도 이 번호로 하면 돼요.</span></a>` : '';
-  $('#guide').innerHTML = `<div class="wrap" style="--c:${s.c}">
-    <div class="gh"><div>
-      <span class="tag" style="background:${s.c}">${esc(s.by)}</span>
-      <h2>${esc(s.how)} 쓰는 ‘${esc(s.name)}’</h2>
-      <p>${esc(s.one)}</p></div>
-      <a class="btn" href="${SITE}${OFFICIAL[s.id]}" rel="noopener" target="_blank"><span>공식 소개 보기<br><small>ai4all.go.kr</small></span><span class="ar" aria-hidden="true">→</span></a>
-    </div>
-    <div class="ggrid">
-      <ol class="steps">${s.steps.map(renderStep).join('')}</ol>
-      <div class="start">
-        <h3>바로 시작하기</h3>
-        <p class="dev">지금 <b>${DEV_NAME[DEVICE]}</b>로 보고 계신 것 같아 맞는 버튼을 맨 위에 두었어요.</p>
-        ${call}
-        <div class="btns">${linkBtn(s.links[DEVICE], !s.tel)}${others.map(l => linkBtn(l, false)).join('')}</div>
-        <ul class="chips">${s.chips.map(c => `<li><b>${esc(c[0])}</b>${esc(c[1])}</li>`).join('')}</ul>
-      </div>
-    </div></div>`;
-};
-
-const route = (scroll) => {
-  const s = byId(location.hash.slice(1));
-  document.querySelectorAll('.choice').forEach(a => a.setAttribute('aria-current', String(!!s && a.dataset.id === s.id)));
-  if (!s) { renderEmpty(); return; }
-  renderGuide(s);
-  if (scroll) { const g = $('#guide'); g.scrollIntoView({ block:'start' }); g.focus({ preventScroll:true }); }
-};
-window.addEventListener('hashchange', () => route(true));
-route(true);
-
-let cat = CATS[0];
-const renderCats = () => {
-  $('#cats').innerHTML = CATS.map(c => `<button class="cat" role="tab" id="cat-${CATS.indexOf(c)}" aria-selected="${c === cat}">${esc(c)}</button>`).join('');
-  $('#qs').innerHTML = QS.filter(q => q[0] === cat).map(q => { const s = byId(q[2]); return `<li style="--c:${s.c}">
-    <button class="q" data-q="${esc(q[1])}" data-s="${s.id}"><span class="t">“${esc(q[1])}”</span>
-    <span class="m"><i>${esc(s.name)}</i><span>눌러서 복사</span></span></button></li>`; }).join('');
-};
-$('#cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; cat = b.textContent; renderCats(); });
-renderCats();
 
 let tt;
 const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
-$('#qs').addEventListener('click', async e => {
-  const b = e.target.closest('.q'); if (!b) return;
-  const s = byId(b.dataset.s);
-  try { await navigator.clipboard.writeText(b.dataset.q); toast(`복사했어요. ${s.name}에 붙여 넣어 보세요.`); }
-  catch { toast('복사가 안 됐어요. 질문을 보고 그대로 적어 주세요.'); }
-});
 
-$('#cmp').innerHTML = SVC.map(s => `<div class="col" style="--c:${s.c}">
-  <h3><small>${esc(s.by)}</small>${esc(s.name)}</h3>
-  <dl><div><dt>시작하려면</dt><dd>${esc(s.start)}</dd></div>
-  <div><dt>이렇게 불러요</dt><dd>${esc(s.call)}</dd></div>
-  <div><dt>이럴 때 좋아요</dt><dd>${esc(s.good)}</dd></div></dl>
-  <a class="btn" style="margin-top:16px" href="#${s.id}"><span>시작 방법 보기</span><span class="ar" aria-hidden="true">→</span></a></div>`).join('');
+const applyStatic = (code, L) => {
+  document.documentElement.lang = code;
+  document.title = L.t.title;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = L.t[el.dataset.t]; if (v != null) el.innerHTML = fmt(v); });
+  document.querySelectorAll('[data-ta]').forEach(el => { const v = L.t[el.dataset.ta]; if (v != null) el.setAttribute('aria-label', v); });
+  $('#tips').innerHTML = L.tips.map(x => `<li>${fmt(x)}</li>`).join('');
+  $('#faqs').innerHTML = L.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${fmt(a)}</p></details>`).join('');
+  $('#status').textContent = launched ? L.t.pillOn : tpl(L.t.pillSoon, { d: daysLeft });
+};
+
+const setupLangMenu = code => {
+  const sel = $('#lang');
+  sel.innerHTML = LANGS.map(([c, n]) => `<option value="${c}" lang="${c}"${c === code ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  sel.addEventListener('change', () => {
+    store.set('easy-ai-lang', sel.value);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', sel.value);
+    location.href = url.toString();
+  });
+};
+
+const start = (code, L) => {
+  const T = L.t;
+  store.set('easy-ai-lang', code);
+  applyStatic(code, L);
+  setupLangMenu(code);
+
+  const SVC = Object.keys(META).map(id => ({ id, ...META[id], ...L.svc[id],
+    links: Object.fromEntries(DEVICES.map(d => [d, [...L.svc[id].links[d], META[id].urls[d]]])) }));
+  const byId = id => SVC.find(s => s.id === id);
+
+  $('#choices').innerHTML = SVC.map(s => `
+    <a class="choice" role="listitem" href="#${s.id}" data-id="${s.id}" aria-label="${esc(tpl(T.choiceAria, { how: s.how, name: s.name }))}">
+      ${ART[s.id]}
+      <span class="how">${esc(s.how)}</span>
+      <span class="who">${esc(s.who)}</span>
+      <span class="go" style="background:${s.c};color:#111">${esc(tpl(T.go, { name: s.name }))}</span>
+    </a>`).join('');
+
+  const linkBtn = (l, main) => `<a class="btn${main ? ' main' : ''}" href="${esc(l[2])}" rel="noopener" target="_blank">
+    <span>${esc(l[0])}<br><small>${esc(l[1])}</small></span><span class="ar" aria-hidden="true">→</span></a>`;
+
+  const renderEmpty = () => {
+    $('#guide').innerHTML = `<div class="wrap">
+      <h2>${esc(T.emptyH)}</h2>
+      <p class="sub">${esc(T.emptySub)}</p>
+      <div class="btns">${SVC.map(s => `<a class="btn" href="#${s.id}" style="border-left:10px solid ${s.c}">
+        <span>${esc(s.good)}<br><small>${esc(s.name)} · ${esc(s.how)}</small></span><span class="ar" aria-hidden="true">→</span></a>`).join('')}</div></div>`;
+  };
+
+  // [제목, 설명, 세부 단계, 출시 전에만 보이는 안내, 항상 보이는 도움말]
+  const renderStep = ([title, desc, subs, preNote, tip]) => `<li><div><b>${esc(title)}</b><span>${fmt(desc)}</span>
+    ${subs ? `<ol class="sub">${subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}
+    ${preNote && !launched ? `<small class="snote">${fmt(preNote)}</small>` : ''}
+    ${tip ? `<small class="snote">${fmt(tip)}</small>` : ''}</div></li>`;
+
+  const renderGuide = s => {
+    const seen = new Set([s.links[DEVICE][2]]);
+    const others = DEVICES.filter(d => d !== DEVICE).map(d => s.links[d]).filter(l => !seen.has(l[2]) && seen.add(l[2]));
+    const call = s.tel ? `<a class="call" href="tel:${s.tel.replace(/\D/g, '')}">
+      <small>${esc(tpl(T.callTop, { name: s.name }))}</small><b>${esc(s.tel)}</b>
+      <span>${esc(T.callNote)}</span></a>` : '';
+    $('#guide').innerHTML = `<div class="wrap" style="--c:${s.c}">
+      <div class="gh"><div>
+        <span class="tag" style="background:${s.c}">${esc(s.by)}</span>
+        <h2>${esc(tpl(T.guideH, { how: s.how, name: s.name }))}</h2>
+        <p>${fmt(s.one)}</p></div>
+        <a class="btn" href="${SITE}${s.official}" rel="noopener" target="_blank"><span>${esc(T.official)}<br><small>ai4all.go.kr</small></span><span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="ggrid">
+        <ol class="steps">${s.steps.map(renderStep).join('')}</ol>
+        <div class="start">
+          <h3>${esc(T.startH)}</h3>
+          <p class="dev">${fmt(tpl(T.dev, { dev: L.devs[DEVICE] }))}</p>
+          ${call}
+          <div class="btns">${linkBtn(s.links[DEVICE], !s.tel)}${others.map(l => linkBtn(l, false)).join('')}</div>
+          <ul class="chips">${s.chips.map(c => `<li><b>${esc(c[0])}</b>${esc(c[1])}</li>`).join('')}</ul>
+        </div>
+      </div></div>`;
+  };
+
+  const route = scroll => {
+    const s = byId(location.hash.slice(1));
+    document.querySelectorAll('.choice').forEach(a => a.setAttribute('aria-current', String(!!s && a.dataset.id === s.id)));
+    if (!s) { renderEmpty(); return; }
+    renderGuide(s);
+    if (scroll) { const g = $('#guide'); g.scrollIntoView({ block: 'start' }); g.focus({ preventScroll: true }); }
+  };
+  window.addEventListener('hashchange', () => route(true));
+  route(true);
+
+  // 질문 예시: [분야, 질문, 서비스, (외국어판) 한국어 질문]
+  const CATS = [...new Set(L.qs.map(q => q[0]))];
+  let cat = CATS[0];
+  const renderCats = () => {
+    $('#cats').innerHTML = CATS.map((c, i) => `<button class="cat" role="tab" id="cat-${i}" data-i="${i}" aria-selected="${c === cat}">${esc(c)}</button>`).join('');
+    $('#qs').innerHTML = L.qs.filter(q => q[0] === cat).map(q => { const s = byId(q[2]); return `<li style="--c:${s.c}">
+      <button class="q" data-q="${esc(q[3] || q[1])}" data-s="${s.id}"><span class="t">“${esc(q[1])}”</span>
+      ${q[3] ? `<span class="ko" lang="ko">${esc(q[3])}</span>` : ''}
+      <span class="m"><i>${esc(s.name)}</i><span>${esc(T.copyHint)}</span></span></button></li>`; }).join('');
+  };
+  $('#cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; cat = CATS[+b.dataset.i]; renderCats(); });
+  renderCats();
+
+  $('#qs').addEventListener('click', async e => {
+    const b = e.target.closest('.q'); if (!b) return;
+    const s = byId(b.dataset.s);
+    try { await navigator.clipboard.writeText(b.dataset.q); toast(tpl(T.copied, { name: s.name })); }
+    catch { toast(T.copyFail); }
+  });
+
+  $('#cmp').innerHTML = SVC.map(s => `<div class="col" style="--c:${s.c}">
+    <h3><small>${esc(s.by)}</small>${esc(s.name)}</h3>
+    <dl><div><dt>${esc(T.cmpStart)}</dt><dd>${esc(s.start)}</dd></div>
+    <div><dt>${esc(T.cmpCall)}</dt><dd>${esc(s.call)}</dd></div>
+    <div><dt>${esc(T.cmpGood)}</dt><dd>${esc(s.good)}</dd></div></dl>
+    <a class="btn" style="margin-top:16px" href="#${s.id}"><span>${esc(T.cmpBtn)}</span><span class="ar" aria-hidden="true">→</span></a></div>`).join('');
+
+  const synth = window.speechSynthesis;
+  if (synth && window.SpeechSynthesisUtterance) {
+    const sayBtn = $('#say'); let on = false, last;
+    sayBtn.hidden = false;
+    const speak = (text, el) => {
+      try {
+        synth.cancel(); last?.classList.remove('speaking');
+        const u = new SpeechSynthesisUtterance(text); u.lang = L.speech; u.rate = .92;
+        if (el) { el.classList.add('speaking'); last = el; u.onend = () => el.classList.remove('speaking'); }
+        synth.speak(u);
+      } catch { toast(T.sayFail); }
+    };
+    sayBtn.addEventListener('click', () => {
+      on = !on; sayBtn.setAttribute('aria-pressed', String(on));
+      on ? speak(T.sayOn) : (synth.cancel(), last?.classList.remove('speaking'));
+    });
+    document.addEventListener('click', e => {
+      if (!on || e.target.closest('.tools')) return;
+      const el = e.target.closest('h1,h2,h3,p,li,summary,.choice,.btn,dd');
+      if (el) speak(el.innerText.replace(/[→“”]/g, ' '), el);
+    });
+  }
+};
 
 const setFs = v => {
   document.documentElement.dataset.fs = v;
@@ -208,28 +231,17 @@ const setFs = v => {
   store.set('easy-ai-fs', v);
 };
 document.querySelectorAll('.fs').forEach(b => b.addEventListener('click', () => setFs(b.dataset.fs)));
-setFs(['1','2','3'].includes(store.get('easy-ai-fs')) ? store.get('easy-ai-fs') : '1');
+setFs(['1', '2', '3'].includes(store.get('easy-ai-fs')) ? store.get('easy-ai-fs') : '1');
 
-const synth = window.speechSynthesis;
-if (synth && window.SpeechSynthesisUtterance) {
-  const sayBtn = $('#say'); let on = false, last;
-  sayBtn.hidden = false;
-  const speak = (text, el) => {
-    try {
-      synth.cancel(); last?.classList.remove('speaking');
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.rate = .92;
-      if (el) { el.classList.add('speaking'); last = el; u.onend = () => el.classList.remove('speaking'); }
-      synth.speak(u);
-    } catch { toast('이 브라우저에서는 소리로 듣기를 쓸 수 없어요.'); }
-  };
-  sayBtn.addEventListener('click', () => {
-    on = !on; sayBtn.setAttribute('aria-pressed', String(on));
-    on ? speak('소리로 듣기를 켰어요. 듣고 싶은 글을 누르세요.') : (synth.cancel(), last?.classList.remove('speaking'));
-  });
-  document.addEventListener('click', e => {
-    if (!on || e.target.closest('.tools')) return;
-    const el = e.target.closest('h1,h2,h3,p,li,summary,.choice,.btn,dd');
-    if (el) speak(el.innerText.replace(/[→“”]/g, ' '), el);
-  });
-}
+// 고른 언어 파일을 불러온 뒤 화면을 그림. 실패하면 한국어로 되돌아감.
+const load = (code, onFail) => {
+  window.I18N = null;
+  const s = document.createElement('script');
+  s.src = `i18n/${code}.js?v=${VER}`;
+  s.onload = () => (window.I18N ? start(code, window.I18N) : onFail?.());
+  s.onerror = () => onFail?.();
+  document.body.appendChild(s);
+};
+const LANG = pickLang();
+load(LANG, LANG === 'ko' ? () => toast('Failed to load text. 새로고침해 주세요.') : () => load('ko'));
 }

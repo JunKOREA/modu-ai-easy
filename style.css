@@ -153,3 +153,17 @@ details p{margin:0;padding:0 20px 18px;color:var(--mute)}
 @media (max-width:600px){.top{position:static}html{scroll-padding-top:0}}
 @media (max-width:480px){.choice{grid-template-columns:34% minmax(0,1fr)}.fs,.say{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* language menu */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lang{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 12px;border-radius:999px;border:2px solid rgba(255,255,255,.4);color:#fff;margin-right:6px}
+.lang:focus-within{border-color:#fff;outline:3px solid var(--sun);outline-offset:2px}
+.lang svg{width:18px;height:18px;flex:none}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#fff;font:inherit;font-size:.85em;font-weight:700;padding:8px 22px 8px 0;cursor:pointer;outline:none}
+.lang::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.lang option{color:#111a2e;background:#fff}
+.q .ko{font-size:.82em;color:var(--mute)}
+/* Japanese has no spaces between words: let lines break anywhere */
+html:lang(ja) body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+html:lang(ja) h1{max-width:20ch}
+html:not(:lang(ko)) h1{max-width:22ch}
