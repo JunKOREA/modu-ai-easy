@@ -168,3 +168,5 @@ html:lang(ja) body,html:lang(zh) body{word-break:normal;line-break:strict;overfl
 html:lang(ja) h1,html:lang(zh) h1{max-width:20ch}
 html:not(:lang(ko)) h1{max-width:22ch}
 .choice .how::first-letter{text-transform:uppercase}
+/* Vietnamese: use system fonts that fully cover stacked diacritics */
+html:lang(vi) body{font-family:"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
