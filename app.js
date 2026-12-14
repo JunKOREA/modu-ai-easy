@@ -37,8 +37,8 @@ const ART = {
 };
 
 // 파일이 바뀌면 이 값을 올려 브라우저가 새 파일을 받게 합니다 (index.html의 ?v=도 함께).
-const VER = '20261214h';
-const LANGS = [['ko', '한국어'], ['en', 'English'], ['fr', 'Français'], ['ja', '日本語'], ['de', 'Deutsch'], ['zh', '简体中文'], ['es', 'Español'], ['vi', 'Tiếng Việt']];
+const VER = '20261214i';
+const LANGS = [['ko', '한국어'], ['en', 'English'], ['fr', 'Français'], ['ja', '日本語'], ['de', 'Deutsch'], ['zh', '简体中文'], ['es', 'Español'], ['vi', 'Tiếng Việt'], ['th', 'ภาษาไทย']];
 
 // 언어와 상관없는 정보: 서비스 이름, 색, 주소, 전화번호
 const META = {

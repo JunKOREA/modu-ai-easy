@@ -170,3 +170,6 @@ html:not(:lang(ko)) h1{max-width:22ch}
 .choice .how::first-letter{text-transform:uppercase}
 /* Vietnamese: use system fonts that fully cover stacked diacritics */
 html:lang(vi) body{font-family:"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+/* Thai: Thai system fonts, no spaces between words, taller lines for stacked marks */
+html:lang(th) body{font-family:"Leelawadee UI",Thonburi,"Noto Sans Thai",Tahoma,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;word-break:normal;overflow-wrap:anywhere}
+html:lang(th) h1,html:lang(th) h2,html:lang(th) h3,html:lang(th) .choice .how{line-height:1.4}
