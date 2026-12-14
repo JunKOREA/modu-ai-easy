@@ -62,13 +62,21 @@ const SVC = [
     start:'1532-1000으로 전화·문자 (앱 몰라도 괜찮음)', call:'전화, 문자, 앱, 웹', good:'식당·병원 예약 전화를 대신 맡기고 싶을 때' },
   { id:'search', how:'인터넷 검색하다가', name:'이음큐브', by:'KT 컨소시엄', c:'#4dabf7',
     who:'검색하던 그 자리에서 AI를 불러요',
-    one:'대화형 AI ‘이음’을 검색·쇼핑처럼 익숙한 서비스 안에서 불러 써요. 다른 곳으로 옮겨 다니지 않아도 돼요.',
-    steps:[['평소 쓰는 검색 화면을 열어요','아래 ‘바로 쓰기’를 누르면 바로 열려요.'],['‘이음’을 불러 물어봐요','검색창에 궁금한 것을 문장으로 적어요.'],['정리된 답을 받아요','실시간 정보로 정리된 답변을 확인해요.']],
-    links:{ ios:['웹에서 바로 쓰기','모바일 웹','https://ai.daum.net/moai?w=ai'],
-            android:['웹에서 바로 쓰기','모바일 웹','https://ai.daum.net/moai?w=ai'],
-            pc:['웹에서 바로 쓰기','PC·Mac 웹 버전','https://ai.daum.net/moai?w=ai'] },
+    one:'대화형 AI ‘이음’을 검색·쇼핑처럼 익숙한 서비스 안에서 불러 써요. 앱을 깔 필요 없이, 인터넷 창에서 카카오계정으로 로그인만 하면 바로 물어볼 수 있어요.',
+    steps:[
+      ['‘이음큐브 바로 쓰기’ 버튼을 눌러요','이 화면의 **바로 시작하기**에 있는 파란 버튼이에요. 누르면 포털 다음(Daum)의 이음큐브 화면이 새 창으로 열려요.'],
+      ['카카오계정으로 로그인해요','카카오톡을 쓰신다면 이미 카카오계정이 있어요.',
+        ['“로그인 후 이음큐브를 사용할 수 있어요” 화면에서 파란 **[로그인]** 버튼을 눌러요.',
+         '카카오톡에 쓰는 **카카오계정(이메일 또는 전화번호)**과 **비밀번호**를 넣어요. 휴대폰이 옆에 있다면 **QR코드 로그인**도 돼요.',
+         '로그인이 끝나면 이음큐브 화면으로 저절로 돌아와요.'],
+        null, '카카오계정이 없다면 로그인 화면의 **[회원가입]**으로 먼저 만들어요.'],
+      ['궁금한 것을 문장으로 물어봐요','검색어 대신 친구에게 묻듯 적고 보내요. 예) “지금 서울역까지 가장 빨리 가는 방법 알려 줘”'],
+      ['정리된 답을 확인해요','실시간 정보로 정리된 답이 나와요. 부족하면 “더 자세히 알려 줘”처럼 이어서 물어보면 돼요.']],
+    links:{ ios:['이음큐브 바로 쓰기','다음(Daum) 모바일 웹','https://ai.daum.net/moai?w=ai'],
+            android:['이음큐브 바로 쓰기','다음(Daum) 모바일 웹','https://ai.daum.net/moai?w=ai'],
+            pc:['이음큐브 바로 쓰기','다음(Daum) 웹 · PC·Mac','https://ai.daum.net/moai?w=ai'] },
     chips:[['생활','실시간 검색·TV'],['공공','나라장터·국민비서 기반 상담'],['특화','부동산, 교육, 교통']],
-    start:'쓰던 검색 화면에서 부르기', call:'검색창, TV 등 생활 화면', good:'교통·부동산처럼 실시간 정보가 필요할 때' }
+    start:'다음(Daum) 웹에서 카카오계정 로그인 (설치 필요 없음)', call:'인터넷 창에 문장으로 묻기', good:'교통·부동산처럼 실시간 정보가 필요할 때' }
 ];
 const OFFICIAL = { kakao:'kakao', phone:'skt', search:'kt' };
 
@@ -126,9 +134,11 @@ const renderEmpty = () => {
 
 // **굵게** 표시만 허용하고 나머지는 모두 이스케이프
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-const renderStep = ([title, desc, subs, note]) => `<li><div><b>${esc(title)}</b><span>${fmt(desc)}</span>
+// [제목, 설명, 세부 단계, 출시 전 안내, 항상 보이는 도움말]
+const renderStep = ([title, desc, subs, preNote, tip]) => `<li><div><b>${esc(title)}</b><span>${fmt(desc)}</span>
   ${subs ? `<ol class="sub">${subs.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}
-  ${note && !launched ? `<small class="snote">${esc(note)}</small>` : ''}</div></li>`;
+  ${preNote && !launched ? `<small class="snote">${esc(preNote)}</small>` : ''}
+  ${tip ? `<small class="snote">${fmt(tip)}</small>` : ''}</div></li>`;
 
 const renderGuide = s => {
   const order = [DEVICE, ...['ios','android','pc'].filter(d => d !== DEVICE)];
